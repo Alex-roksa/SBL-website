@@ -247,6 +247,7 @@
 <body>
 
     <div id="rtwBanner" class="rtw-banner"></div>
+    <div id="testingBanner" class="rtw-banner"></div>
 
 <header>
     <h1>
@@ -360,6 +361,9 @@
     <!-- ========================================================= -->
     <script>
         const SBL_SETTINGS = {
+            // 0. WEBSITE TESTING MODE (true or false)
+            testingMode: true,
+
             // 1. WEBSITE COLOURS (Red and Blue)
             primaryColor: "#dc2626",   // Red
             secondaryColor: "#1d4ed8", // Blue
@@ -420,10 +424,6 @@
                 { name: "Player 3", count: 0 },
                 { name: "Player 4", count: 0 },
                 { name: "Player 5", count: 0 },
-                { name: "Player 6", count: 0 },
-                { name: "Player 7", count: 0 },
-                { name: "Player 8", count: 0 },
-                { name: "Player 9", count: 0 }
             ],
 
             // 8. MOST CHAMPIONSHIPS LEADERBOARD (Starts at 0 for all)
@@ -434,10 +434,19 @@
             ]
         };
 
+        
+
         // --- DO NOT EDIT BELOW THIS LINE (Automatically builds the page) ---
         document.documentElement.style.setProperty('--primary', SBL_SETTINGS.primaryColor);
         document.documentElement.style.setProperty('--secondary', SBL_SETTINGS.secondaryColor);
         document.documentElement.style.setProperty('--bg-color', SBL_SETTINGS.pageBackground);
+
+        // Website Testing Banner
+        if (SBL_SETTINGS.testingMode) {
+            const testingBanner = document.getElementById('testingBanner');
+            testingBanner.style.display = 'block';
+            testingBanner.textContent = 'WEBSITE IS CURRENTLY IN TESTING';
+        }
 
         // RTW Banner
         if (SBL_SETTINGS.randomTeamWeek.active) {
