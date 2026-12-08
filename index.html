@@ -8,419 +8,172 @@
         :root {
             --primary: #dc2626;
             --secondary: #1d4ed8;
-            --bg-color: #ffffff;
+            --bg-color: #f1f5f9;
             --card-bg: #ffffff;
             --text-color: #222222;
         }
-
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            font-family: Arial, sans-serif;
-        }
-
-        body {
-            background: var(--bg-color);
-            color: var(--text-color);
-            line-height: 1.5;
-        }
-
-        header {
-            background: var(--primary);
-            color: white;
-            text-align: left;
-            padding: 2rem 1.5rem;
-            border-bottom: 5px solid var(--secondary);
-        }
-
-        header h1 {
-            font-size: 2rem;
-            margin-bottom: 0.4rem;
-        }
-
-        header p {
-            font-size: 1rem;
-            max-width: 650px;
-        }
-
-        .container {
-            max-width: 900px;
-            margin: 1.5rem auto 3rem;
-            padding: 0 1rem;
-        }
-
-        .card {
-            background: var(--card-bg);
-            border: 1px solid #cccccc;
-            border-radius: 3px;
-            padding: 1.25rem;
-            margin-bottom: 1rem;
-        }
-
-        .card h2 {
-            color: var(--primary);
-            margin-bottom: 0.8rem;
-            font-size: 1.3rem;
-            border-bottom: 1px solid #cccccc;
-            padding-bottom: 0.35rem;
-        }
-
-        .card p {
-            margin-bottom: 0.85rem;
-            color: var(--text-color);
-            font-size: 1rem;
-        }
-
-        .card p:last-child {
-            margin-bottom: 0;
-        }
-
-        .teams-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-            gap: 0.75rem;
-        }
-
-        .stats-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 1rem;
-            margin-bottom: 1rem;
-        }
-
-        .stats-grid .card {
-            margin-bottom: 0;
-        }
-
-        .team-box {
-            background: #f7f7f7;
-            border: 1px solid #cccccc;
-            border-radius: 3px;
-            padding: 1rem;
-        }
-
-        .team-box h3 {
-            color: var(--secondary);
-            margin-bottom: 0.5rem;
-            font-size: 1.1rem;
-        }
-
-        .team-box ul,
-        .award-list {
-            list-style: none;
-        }
-
-        .team-box li {
-            padding: 0.3rem 0;
-            border-bottom: 1px solid #dddddd;
-            font-weight: 500;
-        }
-
-        .team-box li:last-child,
-        .award-list li:last-child {
-            border-bottom: none;
-        }
-
-        .award-list li {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 0.75rem;
-            padding: 0.55rem 0;
-            border-bottom: 1px solid #dddddd;
-        }
-
-        .award-label {
-            font-weight: 700;
-            color: #333333;
-        }
-
-        .award-winner {
-            font-weight: 700;
-            color: var(--primary);
-            text-align: right;
-        }
-
-        .award-winner.blue {
-            color: var(--secondary);
-        }
-
-        .term-card {
-            border: 2px solid var(--primary);
-            display: none;
-        }
-
-        .champ-banner {
-            background: var(--primary);
-            color: white;
-            padding: 0.8rem 1rem;
-            border-radius: 2px;
-            text-align: center;
-            margin-bottom: 1rem;
-            font-size: 1.1rem;
-            font-weight: 800;
-        }
-
-        .stage-box {
-            background: #f7f7f7;
-            border-left: 3px solid var(--primary);
-            padding: 0.85rem 1rem;
-            border-radius: 2px;
-            margin: 0.85rem 0;
-        }
-
-        .stage-box.blue {
-            border-left-color: var(--secondary);
-        }
-
-        .stage-title {
-            font-weight: 700;
-            color: var(--secondary);
-            margin-bottom: 0.35rem;
-            display: block;
-        }
-
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            text-align: left;
-        }
-
-        th, td {
-            padding: 0.6rem 0.5rem;
-            border-bottom: 1px solid #dddddd;
-        }
-
-        th {
-            color: #555555;
-            font-size: 0.85rem;
-            text-transform: uppercase;
-        }
-
-        tr:last-child td {
-            border-bottom: none;
-        }
-
-        .count-badge {
-            background: #fce1e1;
-            color: #a31313;
-            padding: 0.15rem 0.5rem;
-            border-radius: 2px;
-            font-weight: 700;
-            font-size: 0.9rem;
-        }
-
-        .count-badge.blue {
-            background: #e1eaff;
-            color: #1d4ed8;
-        }
-
-        .rtw-banner {
-            background: #fff1a8;
-            color: #654d00;
-            text-align: center;
-            padding: 0.7rem;
-            font-weight: 700;
-            display: none;
-        }
-
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: Arial, sans-serif; }
+        body { background: var(--bg-color); color: var(--text-color); line-height: 1.5; }
+        header { background: var(--primary); color: white; text-align: left; padding: 2rem 1.5rem; border-bottom: 5px solid var(--secondary); }
+        header h1 { font-size: 2rem; margin-bottom: 0.4rem; }
+        header p { font-size: 1rem; max-width: 650px; }
+        .container { max-width: 900px; margin: 1.5rem auto 3rem; padding: 0 1rem; }
+        .card { background: var(--card-bg); border: 1px solid #cccccc; border-radius: 3px; padding: 1.25rem; margin-bottom: 1rem; }
+        .card h2 { color: var(--primary); margin-bottom: 0.8rem; font-size: 1.3rem; border-bottom: 1px solid #cccccc; padding-bottom: 0.35rem; }
+        .card p { margin-bottom: 0.85rem; color: var(--text-color); font-size: 1rem; }
+        .card p:last-child { margin-bottom: 0; }
+        .teams-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0.75rem; }
+        .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; margin-bottom: 1rem; }
+        .stats-grid .card { margin-bottom: 0; }
+        .team-box { background: #f7f7f7; border: 1px solid #cccccc; border-radius: 3px; padding: 1rem; }
+        .team-box h3 { color: var(--secondary); margin-bottom: 0.5rem; font-size: 1.1rem; }
+        .team-box ul, .award-list { list-style: none; }
+        .team-box li { padding: 0.3rem 0; border-bottom: 1px solid #dddddd; font-weight: 500; }
+        .team-box li:last-child, .award-list li:last-child { border-bottom: none; }
+        .award-list li { display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; padding: 0.55rem 0; border-bottom: 1px solid #dddddd; }
+        .award-label { font-weight: 700; color: #333333; }
+        .award-winner { font-weight: 700; color: var(--primary); text-align: right; }
+        .award-winner.blue { color: var(--secondary); }
+        .term-card { border: 2px solid var(--primary); display: none; }
+        .champ-banner { background: var(--primary); color: white; padding: 0.8rem 1rem; border-radius: 2px; text-align: center; margin-bottom: 1rem; font-size: 1.1rem; font-weight: 800; }
+        .stage-box { background: #f7f7f7; border-left: 3px solid var(--primary); padding: 0.85rem 1rem; border-radius: 2px; margin: 0.85rem 0; }
+        .stage-box.blue { border-left-color: var(--secondary); }
+        .stage-title { font-weight: 700; color: var(--secondary); margin-bottom: 0.35rem; display: block; }
+        table { width: 100%; border-collapse: collapse; text-align: left; }
+        th, td { padding: 0.6rem 0.5rem; border-bottom: 1px solid #dddddd; }
+        th { color: #555555; font-size: 0.85rem; text-transform: uppercase; }
+        tr:last-child td { border-bottom: none; }
+        .count-badge { background: #fce1e1; color: #a31313; padding: 0.15rem 0.5rem; border-radius: 2px; font-weight: 700; font-size: 0.9rem; }
+        .count-badge.blue { background: #e1eaff; color: #1d4ed8; }
+        .rtw-banner { background: #fff1a8; color: #654d00; text-align: center; padding: 0.7rem; font-weight: 700; display: none; }
         @media (max-width: 520px) {
-            header {
-                padding: 1.5rem 1rem;
-            }
-
-            header h1 {
-                font-size: 1.7rem;
-            }
-
-            .card {
-                padding: 1rem;
-            }
-
-            .award-list li {
-                align-items: flex-start;
-            }
+            header { padding: 1.5rem 1rem; }
+            header h1 { font-size: 1.7rem; }
+            .card { padding: 1rem; }
+            .award-list li { align-items: flex-start; }
         }
     </style>
 </head>
 <body>
-
     <div id="rtwBanner" class="rtw-banner"></div>
     <div id="testingBanner" class="rtw-banner"></div>
 
-<header>
-    <h1>
-        <img src="sbl-logo.png" alt="SBL Logo" width="300">
-        SBL (School Basketball League)
-    </h1>
-    <p>SBL is an unofficial school basketball league where you play 3v3 king</p>
-</header>
+    <header>
+        <h1><img src="sbl-logo.png" alt="SBL Logo" width="300"> SBL (School Basketball League)</h1>
+        <p>SBL is an unofficial school basketball league where you play 3v3 king</p>
+    </header>
 
     <main class="container">
-
-        <!-- END OF TERM CHAMPIONSHIP WINNERS -->
         <div class="card term-card" id="termWinnersCard">
             <h2>End of Term Championship Winners</h2>
             <div class="champ-banner" id="termChampBanner"></div>
             <ul class="award-list" id="termAwardsList"></ul>
         </div>
 
-        <!-- DAILY & LAST WEEK'S AWARDS -->
-        <div class="stats-grid">
-            <div class="card">
-                <h2>Daily Awards</h2>
-                <ul class="award-list" id="dailyAwardsList"></ul>
-            </div>
-
-            <div class="card">
-                <h2>Last Week's Awards</h2>
-                <ul class="award-list" id="weeklyAwardsList"></ul>
-            </div>
+        <div class="card">
+            <h2>This Week's Awards</h2>
+            <ul class="award-list" id="weeklyAwardsList"></ul>
         </div>
 
-        <!-- CURRENT TEAMS -->
         <div class="card">
             <h2>Current Teams</h2>
             <div class="teams-grid" id="teamsContainer"></div>
         </div>
 
-        <!-- LEADERBOARDS -->
         <div class="stats-grid">
-
             <div class="card">
                 <h2>Most MVPs</h2>
-                <table>
-                    <thead>
-                        <tr>
-                            <th>Player</th>
-                            <th>MVPs</th>
-                        </tr>
-                    </thead>
-                    <tbody id="mvpTableBody"></tbody>
-                </table>
+                <table><thead><tr><th>Player</th><th>MVPs</th></tr></thead><tbody id="mvpTableBody"></tbody></table>
             </div>
-
+            <div class="card">
+                <h2>Most Awards</h2>
+                <table><thead><tr><th>Player</th><th>Awards</th></tr></thead><tbody id="awardsTableBody"></tbody></table>
+            </div>
             <div class="card">
                 <h2>Most Championships</h2>
-                <table>
-                    <thead>
-                        <tr>
-                            <th>Team / Player</th>
-                            <th>Rings</th>
-                        </tr>
-                    </thead>
-                    <tbody id="champTableBody"></tbody>
-                </table>
+                <table><thead><tr><th>Team / Player</th><th>Rings</th></tr></thead><tbody id="champTableBody"></tbody></table>
             </div>
-
             <div class="card">
                 <h2>Most Points (All-Time)</h2>
-                <table>
-                    <thead>
-                        <tr>
-                            <th>Player</th>
-                            <th>Points</th>
-                        </tr>
-                    </thead>
-                    <tbody id="pointsTableBody"></tbody>
-                </table>
+                <table><thead><tr><th>Player</th><th>Points</th></tr></thead><tbody id="pointsTableBody"></tbody></table>
             </div>
-
         </div>
 
-        <!-- CHAMPIONSHIP HISTORY -->
         <div class="card">
             <h2>Championship History</h2>
-            <table>
-                <thead>
-                    <tr>
-                        <th>Season</th>
-                        <th>Winning Team</th>
-                    </tr>
-                </thead>
-                <tbody id="historyTableBody"></tbody>
-            </table>
-        </div>
-
-        <!-- ORIGINAL TEXT -->
-        <div class="card">
-            <p>Teams - Teams generally stay the same, except if you want to trade for another player from another team (the other team receives you, and your original team receives the other player) and there is a week called RTW (Random Team Week) it can be any week of the year and the teams are randomly shuffled for one week</p>
-            <p>Trading: To trade two players must both agree to trade and they both swap teams with eachother</p>
+            <table><thead><tr><th>Season</th><th>Winning Team</th></tr></thead><tbody id="historyTableBody"></tbody></table>
         </div>
 
         <div class="card">
-            <p>Games - Games are held every break at the basketball court and we play 3v3 king of the court and it's first to score one to win a game, the winning team stays on and keeps the ball. Additionally if you airball the ball (Doesn't touch the backboard or rim and if it touches the net its still an airball) you are out. Getting blocked isn't an airball. In games the team/s that are off should be watching closely to ref to make everything more fair</p>
+            <p>Teams - Teams generally stay the same, except if you want to trade for another player from another team (the other team receives you, and your original team receives the other player). There is also a week called RTW (Random Team Week); it can be any week of the year and the teams are randomly shuffled for one week.</p>
+            <p>Trading - To trade, two players must both agree and they swap teams with each other.</p>
         </div>
 
         <div class="card">
-            <p>Daily awards - After each day these awards are given out they may just be displayed on the website or just told to you the next day - Best teammate, DP (Best defensive player), OP (Best offensive player)</p>
-            <p>Weekly awards - Every Monday people are given awards based on the previous week just like daily awards but the awards for weekly are - MVP (Most valuable player), MCP (Most consistent player), CPOTW (Clutch player of the week). Also another important thing to remember if nobody qualifies for one of the awards it will not be given out</p>
+            <p>Games - Games are held every break at the basketball court. We play 3v3 King of the Court, and it is first to score one to win a game. The winning team stays on and keeps the ball. If you airball the ball (it doesn't touch the backboard or rim; touching the net still counts as an airball), you are out. Getting blocked isn't an airball. The team or teams that are off should watch closely and referee to make everything fair.</p>
         </div>
 
         <div class="card">
-            <p>End of term championship -<br>
-            At the end of every school term we will have an SBL championship to decide which team is the best.</p>
+            <p>Weekly awards - Every Monday, awards are given out based on the previous week. All former daily awards are now included in the weekly awards. The awards are Best Teammate, DP (Best Defensive Player), OP (Best Offensive Player), MVP (Most Valuable Player), MCP (Most Consistent Player), and CPOTW (Clutch Player of the Week). An award will only be given if someone qualifies.</p>
+        </div>
 
+        <div class="card">
+            <p>End of term championship - At the end of every school term we will have an SBL championship to decide which team is the best.</p>
             <div class="stage-box">
                 <span class="stage-title">Stage 1 - Qualifying</span>
-                <p>All 3 teams play regular 3v3 king but games are first to 6 points. The first team to beat both other teams becomes Winner 1 and goes straight to the finals.</p>
+                <p>All 3 teams play regular 3v3 King, but games are first to 6 points. The first team to beat both other teams becomes Winner 1 and goes straight to the finals.</p>
             </div>
-
             <div class="stage-box blue">
                 <span class="stage-title">Stage 2 - Elimination</span>
                 <p>The 2 teams that didn't qualify play each other in a game to 11 points. The winning team becomes Winner 2 and goes to the finals.</p>
             </div>
-
             <div class="stage-box">
                 <span class="stage-title">Stage 3 - Finals</span>
-                <p>Winner 1 and Winner 2 play a best of 3 series with each game going to 20 points. The first team to win 2 games becomes the SBL Champion. If both teams win one game each then a third game decides the winner.</p>
+                <p>Winner 1 and Winner 2 play a best of 3 series, with each game going to 20 points. The first team to win 2 games becomes the SBL Champion. If both teams win one game each, a third game decides the winner.</p>
             </div>
-
-            <p>During championship week daily awards usually won't be given out because the main focus is the championship.</p>
+            <p>During championship week, regular weekly awards may be paused because the main focus is the championship.</p>
         </div>
 
         <div class="card">
-            <p>Championship awards - The championship awards are - MIP (Most improved player), FMVP (Finals MVP), All-SBL first team (best overall 3 players), SBL Champions (winners of the championship), 2WPOY (Best two way player), TMVP (Term MVP), DPOT (defensive player of the term)</p>
+            <p>Championship awards - The championship awards are FMVP (Finals MVP), TMVP (Term MVP), DPOT (Defensive Player of the Term), MIP (Most Improved Player), 2WPOY (Best Two-Way Player), and All-SBL First Team (best overall 3 players). SBL Champions are the winning team.</p>
         </div>
-
     </main>
 
-    <!-- SBL SETTINGS -->
     <script>
+        /*
+        ==========================================================
+        SBL UPDATE PANEL
+        Edit the information in this section only.
+        ==========================================================
+        */
         const SBL_SETTINGS = {
-
-            // 0. WEBSITE TESTING MODE
-            testingMode: true,
-
-            // 1. WEBSITE COLOURS
+            // WEBSITE
+            testingMode: false,
             primaryColor: "#dc2626",
             secondaryColor: "#1d4ed8",
             pageBackground: "#f1f5f9",
 
-            // 2. RANDOM TEAM WEEK
+            // RANDOM TEAM WEEK
             randomTeamWeek: {
-                active: true,
+                active: false,
                 message: "RTW ACTIVE: Teams have been randomly shuffled for this week!"
             },
 
-            // 3. DAILY AWARDS
-            dailyAwards: {
+            // THIS WEEK'S AWARDS
+            // Put the winner's name in quotation marks.
+            // Leave "" if nobody received that award.
+            weeklyAwards: {
                 bestTeammate: "Player Name",
                 dp: "Player Name",
-                op: "Player Name"
-            },
-
-            // 4. LAST WEEK'S AWARDS
-            lastWeekAwards: {
+                op: "Player Name",
                 mvp: "Player Name",
                 mcp: "Player Name",
                 cpotw: ""
             },
 
-            // 5. END OF TERM CHAMPIONSHIP
+            // END OF TERM CHAMPIONSHIP
             termChampionship: {
-                active: true,
+                active: false,
                 sblChampions: "Team 1",
                 fmvp: "Player Name",
                 tmvp: "Player Name",
@@ -430,193 +183,123 @@
                 allSblFirstTeam: "Player 1, Player 2, Player 3"
             },
 
-            // 6. CURRENT TEAMS
+            // CURRENT TEAMS
             teams: [
-                {
-                    name: "The Spurs",
-                    players: ["Zac", "Alex", "Matt"]
-                },
-                {
-                    name: "Team 2",
-                    players: ["Player 4", "Player 5", "Player 6"]
-                },
-                {
-                    name: "Team 3",
-                    players: ["Player 7", "Player 8", "Player 9"]
-                }
+                { name: "The Spurs", players: ["Zac", "Alex", "Matt"] },
+                { name: "Team 2", players: ["Player 4", "Player 5", "Player 6"] },
+                { name: "Team 3", players: ["Player 7", "Player 8", "Player 9"] }
             ],
 
-            // 7. MOST MVPS LEADERBOARD
+            // MOST MVPS - update the count when someone wins an MVP.
+            // Include Weekly MVPs and Finals MVPs if you want both counted.
             mostMVPs: [
-                { name: "Player 1", count: 0 },
-                { name: "Player 2", count: 0 },
-                { name: "Player 3", count: 0 },
-                { name: "Player 4", count: 0 },
-                { name: "Player 5", count: 0 }
+                { name: "Alex", count: 0 },
+                { name: "Zac", count: 0 },
+                { name: "Matt", count: 0 }
             ],
 
-            // 8. MOST CHAMPIONSHIPS LEADERBOARD
+            // MOST AWARDS - update the count whenever a player wins any award.
+            // Includes weekly and individual championship awards.
+            mostAwards: [
+                { name: "Alex", count: 0 },
+                { name: "Zac", count: 0 },
+                { name: "Matt", count: 0 }
+            ],
+
+            // MOST CHAMPIONSHIPS
             mostChampionships: [
-                { name: "Team 1", count: 0 },
+                { name: "The Spurs", count: 0 },
                 { name: "Team 2", count: 0 },
                 { name: "Team 3", count: 0 }
             ],
 
-            // 9. MOST POINTS LEADERBOARD
+            // MOST POINTS
             mostPoints: [
                 { name: "Alex", points: 0 },
                 { name: "Zac", points: 0 },
-                { name: "Matt", points: 0 },
-                { name: "Player 4", points: 0 },
-                { name: "Player 5", points: 0 }
+                { name: "Matt", points: 0 }
             ],
 
-            // 10. CHAMPIONSHIP HISTORY
+            // CHAMPIONSHIP HISTORY - add one entry after each championship.
             championshipHistory: [
-                // Add new championships here after each season.
-                // Example:
                 // { season: "Season 1 - Term 1", winner: "The Spurs" }
             ]
         };
 
-
-        // --- DO NOT EDIT BELOW THIS LINE ---
-
+        // DO NOT EDIT BELOW THIS LINE
         document.documentElement.style.setProperty('--primary', SBL_SETTINGS.primaryColor);
         document.documentElement.style.setProperty('--secondary', SBL_SETTINGS.secondaryColor);
         document.documentElement.style.setProperty('--bg-color', SBL_SETTINGS.pageBackground);
 
-        // Website Testing Banner
         if (SBL_SETTINGS.testingMode) {
-            const testingBanner = document.getElementById('testingBanner');
-            testingBanner.style.display = 'block';
-            testingBanner.textContent = 'WEBSITE IS CURRENTLY IN TESTING';
+            const banner = document.getElementById('testingBanner');
+            banner.style.display = 'block';
+            banner.textContent = 'WEBSITE IS CURRENTLY IN TESTING';
         }
 
-        // RTW Banner
         if (SBL_SETTINGS.randomTeamWeek.active) {
             const banner = document.getElementById('rtwBanner');
             banner.style.display = 'block';
             banner.textContent = SBL_SETTINGS.randomTeamWeek.message;
         }
 
-        // Helper for empty awards
-        const formatWinner = (name) =>
-            name && name.trim() !== "" ? name : "Not Awarded";
+        const formatWinner = name => name && name.trim() !== "" ? name : "Not Awarded";
 
-        // Build Daily Awards
-        const dailyList = document.getElementById('dailyAwardsList');
-        dailyList.innerHTML = `
-            <li><span class="award-label">Best Teammate</span> <span class="award-winner">${formatWinner(SBL_SETTINGS.dailyAwards.bestTeammate)}</span></li>
-            <li><span class="award-label">DP (Best Defensive)</span> <span class="award-winner">${formatWinner(SBL_SETTINGS.dailyAwards.dp)}</span></li>
-            <li><span class="award-label">OP (Best Offensive)</span> <span class="award-winner">${formatWinner(SBL_SETTINGS.dailyAwards.op)}</span></li>
+        // Weekly awards: all six award types are displayed together.
+        const weekly = SBL_SETTINGS.weeklyAwards;
+        document.getElementById('weeklyAwardsList').innerHTML = `
+            <li><span class="award-label">Best Teammate</span><span class="award-winner">${formatWinner(weekly.bestTeammate)}</span></li>
+            <li><span class="award-label">DP (Best Defensive Player)</span><span class="award-winner">${formatWinner(weekly.dp)}</span></li>
+            <li><span class="award-label">OP (Best Offensive Player)</span><span class="award-winner">${formatWinner(weekly.op)}</span></li>
+            <li><span class="award-label">MVP (Most Valuable Player)</span><span class="award-winner blue">${formatWinner(weekly.mvp)}</span></li>
+            <li><span class="award-label">MCP (Most Consistent Player)</span><span class="award-winner blue">${formatWinner(weekly.mcp)}</span></li>
+            <li><span class="award-label">CPOTW (Clutch Player of the Week)</span><span class="award-winner blue">${formatWinner(weekly.cpotw)}</span></li>
         `;
 
-        // Build Last Week's Awards
-        const weeklyList = document.getElementById('weeklyAwardsList');
-        weeklyList.innerHTML = `
-            <li><span class="award-label">MVP</span> <span class="award-winner blue">${formatWinner(SBL_SETTINGS.lastWeekAwards.mvp)}</span></li>
-            <li><span class="award-label">MCP (Most Consistent)</span> <span class="award-winner blue">${formatWinner(SBL_SETTINGS.lastWeekAwards.mcp)}</span></li>
-            <li><span class="award-label">CPOTW (Clutch Player)</span> <span class="award-winner blue">${formatWinner(SBL_SETTINGS.lastWeekAwards.cpotw)}</span></li>
-        `;
-
-        // Build Term Championship Card
         if (SBL_SETTINGS.termChampionship.active) {
-            const termCard = document.getElementById('termWinnersCard');
-            termCard.style.display = 'block';
-
+            document.getElementById('termWinnersCard').style.display = 'block';
             document.getElementById('termChampBanner').textContent =
                 `SBL CHAMPIONS: ${SBL_SETTINGS.termChampionship.sblChampions}`;
-
             const t = SBL_SETTINGS.termChampionship;
-
             document.getElementById('termAwardsList').innerHTML = `
-                <li><span class="award-label">FMVP (Finals MVP)</span> <span class="award-winner">${formatWinner(t.fmvp)}</span></li>
-                <li><span class="award-label">TMVP (Term MVP)</span> <span class="award-winner">${formatWinner(t.tmvp)}</span></li>
-                <li><span class="award-label">DPOT (Defensive Player of Term)</span> <span class="award-winner">${formatWinner(t.dpot)}</span></li>
-                <li><span class="award-label">MIP (Most Improved)</span> <span class="award-winner">${formatWinner(t.mip)}</span></li>
-                <li><span class="award-label">2WPOY (Best Two-Way)</span> <span class="award-winner">${formatWinner(t.twoWayPoy)}</span></li>
-                <li><span class="award-label">All-SBL First Team</span> <span class="award-winner blue">${formatWinner(t.allSblFirstTeam)}</span></li>
+                <li><span class="award-label">FMVP (Finals MVP)</span><span class="award-winner">${formatWinner(t.fmvp)}</span></li>
+                <li><span class="award-label">TMVP (Term MVP)</span><span class="award-winner">${formatWinner(t.tmvp)}</span></li>
+                <li><span class="award-label">DPOT (Defensive Player of Term)</span><span class="award-winner">${formatWinner(t.dpot)}</span></li>
+                <li><span class="award-label">MIP (Most Improved)</span><span class="award-winner">${formatWinner(t.mip)}</span></li>
+                <li><span class="award-label">2WPOY (Best Two-Way)</span><span class="award-winner">${formatWinner(t.twoWayPoy)}</span></li>
+                <li><span class="award-label">All-SBL First Team</span><span class="award-winner blue">${formatWinner(t.allSblFirstTeam)}</span></li>
             `;
         }
 
-        // Build Current Teams
         const teamsContainer = document.getElementById('teamsContainer');
-
         SBL_SETTINGS.teams.forEach(team => {
-            const playerItems = team.players.map(p => `<li>${p}</li>`).join('');
-
-            teamsContainer.innerHTML += `
-                <div class="team-box">
-                    <h3>${team.name}</h3>
-                    <ul>${playerItems}</ul>
-                </div>
-            `;
+            teamsContainer.innerHTML += `<div class="team-box"><h3>${team.name}</h3><ul>${team.players.map(p => `<li>${p}</li>`).join('')}</ul></div>`;
         });
 
-        // Build Most MVPs
-        const mvpBody = document.getElementById('mvpTableBody');
-
-        [...SBL_SETTINGS.mostMVPs]
-            .sort((a, b) => b.count - a.count)
-            .forEach(item => {
-                mvpBody.innerHTML += `
-                    <tr>
-                        <td><strong>${item.name}</strong></td>
-                        <td><span class="count-badge">${item.count}</span></td>
-                    </tr>
-                `;
-            });
-
-        // Build Most Championships
-        const champBody = document.getElementById('champTableBody');
-
-        [...SBL_SETTINGS.mostChampionships]
-            .sort((a, b) => b.count - a.count)
-            .forEach(item => {
-                champBody.innerHTML += `
-                    <tr>
-                        <td><strong>${item.name}</strong></td>
-                        <td><span class="count-badge blue">${item.count}</span></td>
-                    </tr>
-                `;
-            });
-
-        // Build Most Points
-        const pointsBody = document.getElementById('pointsTableBody');
-
-        [...SBL_SETTINGS.mostPoints]
-            .sort((a, b) => b.points - a.points)
-            .forEach(item => {
-                pointsBody.innerHTML += `
-                    <tr>
-                        <td><strong>${item.name}</strong></td>
-                        <td><span class="count-badge">${item.points}</span></td>
-                    </tr>
-                `;
-            });
-
-        // Build Championship History
-        const historyBody = document.getElementById('historyTableBody');
-
-        if (SBL_SETTINGS.championshipHistory.length === 0) {
-            historyBody.innerHTML = `
-                <tr>
-                    <td colspan="2">No championships recorded yet.</td>
-                </tr>
-            `;
-        } else {
-            SBL_SETTINGS.championshipHistory.forEach(item => {
-                historyBody.innerHTML += `
-                    <tr>
-                        <td><strong>${item.season}</strong></td>
-                        <td><strong>${item.winner}</strong></td>
-                    </tr>
-                `;
+        function buildLeaderboard(elementId, data, label, badgeClass = "") {
+            const body = document.getElementById(elementId);
+            [...data].sort((a, b) => b.count - a.count).forEach(item => {
+                body.innerHTML += `<tr><td><strong>${item.name}</strong></td><td><span class="count-badge ${badgeClass}">${item.count}</span></td></tr>`;
             });
         }
 
-    </script>
+        buildLeaderboard('mvpTableBody', SBL_SETTINGS.mostMVPs, 'MVPs');
+        buildLeaderboard('awardsTableBody', SBL_SETTINGS.mostAwards, 'Awards', 'blue');
+        buildLeaderboard('champTableBody', SBL_SETTINGS.mostChampionships, 'Rings', 'blue');
 
+        const pointsBody = document.getElementById('pointsTableBody');
+        [...SBL_SETTINGS.mostPoints].sort((a, b) => b.points - a.points).forEach(item => {
+            pointsBody.innerHTML += `<tr><td><strong>${item.name}</strong></td><td><span class="count-badge">${item.points}</span></td></tr>`;
+        });
+
+        const historyBody = document.getElementById('historyTableBody');
+        if (SBL_SETTINGS.championshipHistory.length === 0) {
+            historyBody.innerHTML = '<tr><td colspan="2">No championships recorded yet.</td></tr>';
+        } else {
+            SBL_SETTINGS.championshipHistory.forEach(item => {
+                historyBody.innerHTML += `<tr><td><strong>${item.season}</strong></td><td><strong>${item.winner}</strong></td></tr>`;
+            });
+        }
+    </script>
 </body>
 </html>
