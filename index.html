@@ -259,7 +259,7 @@
 
     <main class="container">
 
-        <!-- END OF TERM CHAMPIONSHIP WINNERS (Shows only when active: true in Settings) -->
+        <!-- END OF TERM CHAMPIONSHIP WINNERS -->
         <div class="card term-card" id="termWinnersCard">
             <h2>End of Term Championship Winners</h2>
             <div class="champ-banner" id="termChampBanner"></div>
@@ -285,8 +285,9 @@
             <div class="teams-grid" id="teamsContainer"></div>
         </div>
 
-        <!-- MOST MVPS & MOST CHAMPIONSHIPS -->
+        <!-- LEADERBOARDS -->
         <div class="stats-grid">
+
             <div class="card">
                 <h2>Most MVPs</h2>
                 <table>
@@ -312,12 +313,40 @@
                     <tbody id="champTableBody"></tbody>
                 </table>
             </div>
+
+            <div class="card">
+                <h2>Most Points (All-Time)</h2>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Player</th>
+                            <th>Points</th>
+                        </tr>
+                    </thead>
+                    <tbody id="pointsTableBody"></tbody>
+                </table>
+            </div>
+
         </div>
 
-        <!-- YOUR ORIGINAL TEXT (UNCHANGED) -->
+        <!-- CHAMPIONSHIP HISTORY -->
+        <div class="card">
+            <h2>Championship History</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Season</th>
+                        <th>Winning Team</th>
+                    </tr>
+                </thead>
+                <tbody id="historyTableBody"></tbody>
+            </table>
+        </div>
+
+        <!-- ORIGINAL TEXT -->
         <div class="card">
             <p>Teams - Teams generally stay the same, except if you want to trade for another player from another team (the other team receives you, and your original team receives the other player) and there is a week called RTW (Random Team Week) it can be any week of the year and the teams are randomly shuffled for one week</p>
-            <p>Trading: To trade two players  must both agree to trade and they both swap teams with eachother</p>
+            <p>Trading: To trade two players must both agree to trade and they both swap teams with eachother</p>
         </div>
 
         <div class="card">
@@ -356,42 +385,42 @@
         </div>
 
     </main>
-    <!-- ========================================================= -->
-    <!--          SBL SETTINGS — EDIT EVERYTHING HERE!             -->
-    <!-- ========================================================= -->
+
+    <!-- SBL SETTINGS -->
     <script>
         const SBL_SETTINGS = {
-            // 0. WEBSITE TESTING MODE (true or false)
+
+            // 0. WEBSITE TESTING MODE
             testingMode: true,
 
-            // 1. WEBSITE COLOURS (Red and Blue)
-            primaryColor: "#dc2626",   // Red
-            secondaryColor: "#1d4ed8", // Blue
-            pageBackground: "#f1f5f9", // Light Grey
+            // 1. WEBSITE COLOURS
+            primaryColor: "#dc2626",
+            secondaryColor: "#1d4ed8",
+            pageBackground: "#f1f5f9",
 
-            // 2. RANDOM TEAM WEEK (RTW) BANNER (true or false)
+            // 2. RANDOM TEAM WEEK
             randomTeamWeek: {
                 active: true,
                 message: "RTW ACTIVE: Teams have been randomly shuffled for this week!"
             },
 
-            // 3. DAILY AWARDS (Leave as "" if nobody qualified)
+            // 3. DAILY AWARDS
             dailyAwards: {
                 bestTeammate: "Player Name",
                 dp: "Player Name",
                 op: "Player Name"
             },
 
-            // 4. LAST WEEK'S AWARDS (Leave as "" if nobody qualified)
+            // 4. LAST WEEK'S AWARDS
             lastWeekAwards: {
                 mvp: "Player Name",
                 mcp: "Player Name",
-                cpotw: "" // Example: empty string ( "" ) shows "Not Awarded"
+                cpotw: ""
             },
 
-            // 5. END OF TERM CHAMPIONSHIP & AWARDS (Set active to true or false)
+            // 5. END OF TERM CHAMPIONSHIP
             termChampionship: {
-                active: true, // Change to true at the end of term to show this card!
+                active: true,
                 sblChampions: "Team 1",
                 fmvp: "Player Name",
                 tmvp: "Player Name",
@@ -401,7 +430,7 @@
                 allSblFirstTeam: "Player 1, Player 2, Player 3"
             },
 
-            // 6. CURRENT TEAMS (Edit team names & players after trades)
+            // 6. CURRENT TEAMS
             teams: [
                 {
                     name: "The Spurs",
@@ -417,26 +446,42 @@
                 }
             ],
 
-            // 7. MOST MVPS LEADERBOARD (Starts at 0 for all)
+            // 7. MOST MVPS LEADERBOARD
             mostMVPs: [
                 { name: "Player 1", count: 0 },
                 { name: "Player 2", count: 0 },
                 { name: "Player 3", count: 0 },
                 { name: "Player 4", count: 0 },
-                { name: "Player 5", count: 0 },
+                { name: "Player 5", count: 0 }
             ],
 
-            // 8. MOST CHAMPIONSHIPS LEADERBOARD (Starts at 0 for all)
+            // 8. MOST CHAMPIONSHIPS LEADERBOARD
             mostChampionships: [
                 { name: "Team 1", count: 0 },
                 { name: "Team 2", count: 0 },
                 { name: "Team 3", count: 0 }
+            ],
+
+            // 9. MOST POINTS LEADERBOARD
+            mostPoints: [
+                { name: "Alex", points: 0 },
+                { name: "Zac", points: 0 },
+                { name: "Matt", points: 0 },
+                { name: "Player 4", points: 0 },
+                { name: "Player 5", points: 0 }
+            ],
+
+            // 10. CHAMPIONSHIP HISTORY
+            championshipHistory: [
+                // Add new championships here after each season.
+                // Example:
+                // { season: "Season 1 - Term 1", winner: "The Spurs" }
             ]
         };
 
-        
 
-        // --- DO NOT EDIT BELOW THIS LINE (Automatically builds the page) ---
+        // --- DO NOT EDIT BELOW THIS LINE ---
+
         document.documentElement.style.setProperty('--primary', SBL_SETTINGS.primaryColor);
         document.documentElement.style.setProperty('--secondary', SBL_SETTINGS.secondaryColor);
         document.documentElement.style.setProperty('--bg-color', SBL_SETTINGS.pageBackground);
@@ -456,7 +501,8 @@
         }
 
         // Helper for empty awards
-        const formatWinner = (name) => name && name.trim() !== "" ? name : "Not Awarded";
+        const formatWinner = (name) =>
+            name && name.trim() !== "" ? name : "Not Awarded";
 
         // Build Daily Awards
         const dailyList = document.getElementById('dailyAwardsList');
@@ -474,13 +520,16 @@
             <li><span class="award-label">CPOTW (Clutch Player)</span> <span class="award-winner blue">${formatWinner(SBL_SETTINGS.lastWeekAwards.cpotw)}</span></li>
         `;
 
-        // Build Term Championship Card (Only if active: true)
+        // Build Term Championship Card
         if (SBL_SETTINGS.termChampionship.active) {
             const termCard = document.getElementById('termWinnersCard');
             termCard.style.display = 'block';
-            document.getElementById('termChampBanner').textContent = `SBL CHAMPIONS: ${SBL_SETTINGS.termChampionship.sblChampions}`;
-            
+
+            document.getElementById('termChampBanner').textContent =
+                `SBL CHAMPIONS: ${SBL_SETTINGS.termChampionship.sblChampions}`;
+
             const t = SBL_SETTINGS.termChampionship;
+
             document.getElementById('termAwardsList').innerHTML = `
                 <li><span class="award-label">FMVP (Finals MVP)</span> <span class="award-winner">${formatWinner(t.fmvp)}</span></li>
                 <li><span class="award-label">TMVP (Term MVP)</span> <span class="award-winner">${formatWinner(t.tmvp)}</span></li>
@@ -493,8 +542,10 @@
 
         // Build Current Teams
         const teamsContainer = document.getElementById('teamsContainer');
+
         SBL_SETTINGS.teams.forEach(team => {
             const playerItems = team.players.map(p => `<li>${p}</li>`).join('');
+
             teamsContainer.innerHTML += `
                 <div class="team-box">
                     <h3>${team.name}</h3>
@@ -503,27 +554,68 @@
             `;
         });
 
-        // Build Most MVPs (Automatically sorts highest to lowest)
+        // Build Most MVPs
         const mvpBody = document.getElementById('mvpTableBody');
-        [...SBL_SETTINGS.mostMVPs].sort((a, b) => b.count - a.count).forEach(item => {
-            mvpBody.innerHTML += `
-                <tr>
-                    <td><strong>${item.name}</strong></td>
-                    <td><span class="count-badge">${item.count}</span></td>
-                </tr>
-            `;
-        });
 
-        // Build Most Championships (Automatically sorts highest to lowest)
+        [...SBL_SETTINGS.mostMVPs]
+            .sort((a, b) => b.count - a.count)
+            .forEach(item => {
+                mvpBody.innerHTML += `
+                    <tr>
+                        <td><strong>${item.name}</strong></td>
+                        <td><span class="count-badge">${item.count}</span></td>
+                    </tr>
+                `;
+            });
+
+        // Build Most Championships
         const champBody = document.getElementById('champTableBody');
-        [...SBL_SETTINGS.mostChampionships].sort((a, b) => b.count - a.count).forEach(item => {
-            champBody.innerHTML += `
+
+        [...SBL_SETTINGS.mostChampionships]
+            .sort((a, b) => b.count - a.count)
+            .forEach(item => {
+                champBody.innerHTML += `
+                    <tr>
+                        <td><strong>${item.name}</strong></td>
+                        <td><span class="count-badge blue">${item.count}</span></td>
+                    </tr>
+                `;
+            });
+
+        // Build Most Points
+        const pointsBody = document.getElementById('pointsTableBody');
+
+        [...SBL_SETTINGS.mostPoints]
+            .sort((a, b) => b.points - a.points)
+            .forEach(item => {
+                pointsBody.innerHTML += `
+                    <tr>
+                        <td><strong>${item.name}</strong></td>
+                        <td><span class="count-badge">${item.points}</span></td>
+                    </tr>
+                `;
+            });
+
+        // Build Championship History
+        const historyBody = document.getElementById('historyTableBody');
+
+        if (SBL_SETTINGS.championshipHistory.length === 0) {
+            historyBody.innerHTML = `
                 <tr>
-                    <td><strong>${item.name}</strong></td>
-                    <td><span class="count-badge blue">${item.count}</span></td>
+                    <td colspan="2">No championships recorded yet.</td>
                 </tr>
             `;
-        });
+        } else {
+            SBL_SETTINGS.championshipHistory.forEach(item => {
+                historyBody.innerHTML += `
+                    <tr>
+                        <td><strong>${item.season}</strong></td>
+                        <td><strong>${item.winner}</strong></td>
+                    </tr>
+                `;
+            });
+        }
+
     </script>
 
 </body>
